@@ -142,7 +142,7 @@ aside:
       img: https://s2.loli.net/2024/01/02/TfVHC6YZLv25ydG.jpg # url
       sticker: /img/sticker.png # url, 24x24 size
     # 介绍 / Introduction
-    description: 只有迎风，风筝才能飞得更高。
+    description: 天命靡常，宁足恃耶？朝乾夕惕，仰邀天鉴。
     # 内容 / Content
     content: Let's all love Lain.
     state:
@@ -320,7 +320,7 @@ post:
   covercolor:
     enable: false
     # local: local color / api: api color / ave: oss average color
-    mode: local
+    mode: ave
     # api address / api 地址
     api: https://api.qjqq.cn/api/Imgcolor?img=
     # Storage / 缓存时间
@@ -749,6 +749,7 @@ extends:
   head:
     - '<script defer src="https://cloud.umami.is/script.js" data-website-id="b12899ad-93ee-46d8-8bd8-c0168df94726"></script>'
     - '<style>.author-content-item.personalities .image { right: 0 !important; bottom: 0 !important; } .author-content-item.personalities .image img { width: 300px; height: 300px; }</style>'
+    - '<link rel="stylesheet" href="/css/custom.css">'
 
   # Insert in body
   # 插入到 body
