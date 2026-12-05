@@ -18,6 +18,18 @@
       description: 功能强大，外观抢眼，设计耐用。
       image: https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121031-iphone-16-pro.png
       link: https://support.apple.com/zh-cn/121031
+    
+    - name: Logitech MX Vertical
+      specification: 罗技垂直鼠标
+      description: 趴卧握持的鼠标用久了会手臂痛，换了这个之后就好多了。
+      image: https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_2.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-vertical/gallery/mx-vertical-gallery-04.png
+      link: https://www.logitech.com/en-us/shop/p/mx-vertical-ergonomic-mouse.910-005447
+
+    - name: Logitech MX Keys Mini
+      specification: 罗技无线键盘
+      description: 虽然是薄膜键盘，但是手感很好。
+      image: https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_2.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/mx-keys-mini/gallery/us/mx-keys-mini-top-graphite-us.png
+      link: https://www.logitech.com/en-us/shop/p/mx-keys-mini.920-010474
 
 - class_name: 出行
   description: 用来出行的实物及设备
@@ -27,3 +39,24 @@
       description: 健康监测功能强大，续航时间长，设计时尚。
       image: https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111909_series7-480.png
       link: https://support.apple.com/zh-cn/111909
+
+    - name: Osprey Quasar 26
+      specification: 26L 容量
+      description: 轻便耐用，适合日常通勤和短途旅行。
+      image: https://www.osprey.com/media/catalog/product/cache/0b2231af8c27be9d23c024c05db25789/q/u/quasar26_f22_side_black.jpg
+      link: https://www.osprey.com/quasar-26-quasar26f22-670?size=O%2FS&color=Black
+
+- class_name: 家庭娱乐
+  description: 家庭娱乐设备，提升生活品质
+  equipment_list:
+    - name: AirPods Max 2
+      specification: 降噪耳机天花板（可能
+      description: 替换了老Bose Qc35 II，降噪效果更好，音质更佳。
+      image: https://www.apple.com/v/airpods-max/l/images/specs/hero_midnight__d5qsulrfqzu6_large_2x.jpg
+      link: https://www.apple.com/airpods-max/
+
+    - name: iPad Air (5th generation)
+      specification: 64GB 存储 + Apple Pencil (2nd generation)
+      description: B站启动器，忘了上次用来做笔记和画画是什么时候了。
+      image: https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111887_sp866-ipad-air-5gen.png
+      link: https://support.apple.com/en-us/111887
