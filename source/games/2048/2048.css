@@ -1,0 +1,271 @@
+/*! 2048 样式:全部基于主题 CSS 变量,自动跟随明暗模式 */
+
+#g2048 {
+  --g2048-gap: 10px;
+  --g2048-radius: 12px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--efu-card-bg);
+  border: 1px solid var(--efu-card-border);
+  box-shadow: var(--efu-shadow-border);
+  color: var(--efu-fontcolor);
+  -webkit-user-select: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 顶部信息栏 ---------- */
+#g2048 .g2048-hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#g2048 .g2048-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 76px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--efu-secondbg);
+  border: 1px solid var(--efu-card-border);
+  line-height: 1.25;
+}
+
+#g2048 .g2048-stat span {
+  font-size: 12px;
+  color: var(--efu-secondtext);
+}
+
+#g2048 .g2048-stat strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+#g2048 .g2048-hud button {
+  margin-left: auto;
+}
+
+#g2048 button {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--efu-card-border);
+  background: var(--efu-card-btn-bg);
+  color: var(--efu-fontcolor);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    background 0.15s ease;
+}
+
+#g2048 button:hover {
+  border-color: var(--efu-theme);
+  color: var(--efu-theme);
+  transform: translateY(-1px);
+}
+
+#g2048 button:active {
+  transform: translateY(0);
+}
+
+#g2048 button.primary {
+  background: var(--efu-theme);
+  border-color: transparent;
+  color: #fff;
+}
+
+#g2048 button.primary:hover {
+  color: #fff;
+  filter: brightness(1.06);
+}
+
+#g2048 button[hidden] {
+  display: none;
+}
+
+/* ---------- 棋盘 ---------- */
+#g2048 .g2048-stage {
+  position: relative;
+  margin-top: 14px;
+}
+
+#g2048 .g2048-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--g2048-gap);
+  aspect-ratio: 1 / 1;
+  padding: var(--g2048-gap);
+  border-radius: 14px;
+  background: var(--efu-card-btn-bg);
+  border: 1px solid var(--efu-card-border);
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+#g2048 .g2048-cell {
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--g2048-radius);
+  background: var(--efu-card-bg);
+}
+
+#g2048 .g2048-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--g2048-radius);
+  background: var(--efu-card-bg);
+  border: 1px solid var(--efu-card-border);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.35);
+  font-weight: 800;
+  line-height: 1;
+  font-size: clamp(14px, 4.6vw, 28px);
+  letter-spacing: -0.5px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 用主题色叠透明度区分数值,明暗模式自动适配 */
+#g2048 .g2048-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--efu-theme);
+  opacity: var(--k, 0.08);
+  transition: opacity 0.15s ease;
+}
+
+#g2048 .g2048-tile > span {
+  position: relative;
+  z-index: 1;
+  color: var(--efu-fontcolor);
+}
+
+#g2048 .g2048-tile[data-value="2"] { --k: 0.08; }
+#g2048 .g2048-tile[data-value="4"] { --k: 0.16; }
+#g2048 .g2048-tile[data-value="8"] { --k: 0.26; }
+#g2048 .g2048-tile[data-value="16"] { --k: 0.38; }
+#g2048 .g2048-tile[data-value="32"] { --k: 0.5; }
+#g2048 .g2048-tile[data-value="64"] { --k: 0.62; }
+#g2048 .g2048-tile[data-value="128"] { --k: 0.74; font-size: clamp(12px, 4vw, 24px); }
+#g2048 .g2048-tile[data-value="256"] { --k: 0.82; font-size: clamp(12px, 4vw, 24px); }
+#g2048 .g2048-tile[data-value="512"] { --k: 0.9; font-size: clamp(12px, 4vw, 24px); }
+#g2048 .g2048-tile[data-value="1024"],
+#g2048 .g2048-tile[data-value="2048"] { --k: 1; font-size: clamp(11px, 3.4vw, 21px); }
+
+/* 数字颜色:底色越深(数值越大),文字色跟着翻转,分模式处理保证对比度 */
+[data-theme="light"] #g2048 .g2048-tile[data-value="128"] > span,
+[data-theme="light"] #g2048 .g2048-tile[data-value="256"] > span,
+[data-theme="light"] #g2048 .g2048-tile[data-value="512"] > span,
+[data-theme="light"] #g2048 .g2048-tile[data-value="1024"] > span,
+[data-theme="light"] #g2048 .g2048-tile[data-value="2048"] > span {
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] #g2048 .g2048-tile[data-value="128"] > span,
+[data-theme="dark"] #g2048 .g2048-tile[data-value="256"] > span,
+[data-theme="dark"] #g2048 .g2048-tile[data-value="512"] > span,
+[data-theme="dark"] #g2048 .g2048-tile[data-value="1024"] > span,
+[data-theme="dark"] #g2048 .g2048-tile[data-value="2048"] > span {
+  color: #14151a;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes g2048-pop {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes g2048-pulse {
+  0% { transform: scale(1); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+#g2048 .g2048-tile.is-new {
+  animation: g2048-pop 0.16s ease-out;
+}
+
+#g2048 .g2048-tile.is-merged {
+  animation: g2048-pulse 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #g2048 .g2048-tile.is-new,
+  #g2048 .g2048-tile.is-merged { animation: none; }
+}
+
+/* ---------- 结束/胜利覆盖层 ---------- */
+#g2048 .g2048-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 14px;
+  background: var(--efu-maskbg);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  backdrop-filter: blur(6px) saturate(140%);
+  z-index: 5;
+  text-align: center;
+  padding: 16px;
+}
+
+#g2048 .g2048-overlay[hidden] {
+  display: none;
+}
+
+#g2048 .g2048-overlay p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--efu-fontcolor);
+}
+
+#g2048 .g2048-overlay-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---------- 提示 ---------- */
+#g2048 .g2048-tip {
+  margin: 12px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--efu-secondtext);
+}
+
+@media (max-width: 480px) {
+  #g2048 {
+    --g2048-gap: 7px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  #g2048 .g2048-stat {
+    min-width: 64px;
+    padding: 5px 10px;
+  }
+
+  #g2048 .g2048-stat strong {
+    font-size: 16px;
+  }
+
+  #g2048 button {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}
