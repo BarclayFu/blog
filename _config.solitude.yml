@@ -52,6 +52,7 @@ nav:
       力量之扣: https://leetcode.com/u/Sizhe_Fu/ || fas fa-code
     游戏中心:
       2048: /games/2048/ || fas fa-gamepad
+      扫雷: /games/minesweeper/ || fas fa-bomb
     我的:
       关于: /about/ || fas fa-user
       装备: /kit/ || fas fa-laptop

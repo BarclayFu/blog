@@ -1,0 +1,271 @@
+/*! 扫雷样式:全部基于主题 CSS 变量,自动跟随明暗模式 */
+
+#gms {
+  --gms-gap: 2px;
+  --gms-cell: 30px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--efu-card-bg);
+  border: 1px solid var(--efu-card-border);
+  box-shadow: var(--efu-shadow-border);
+  color: var(--efu-fontcolor);
+  -webkit-user-select: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 顶部信息栏 ---------- */
+#gms .gms-hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#gms .gms-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 74px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--efu-secondbg);
+  border: 1px solid var(--efu-card-border);
+  line-height: 1.25;
+}
+
+#gms .gms-stat span {
+  font-size: 12px;
+  color: var(--efu-secondtext);
+}
+
+#gms .gms-stat strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+#gms .gms-hud-right {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+#gms button {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--efu-card-border);
+  background: var(--efu-card-btn-bg);
+  color: var(--efu-fontcolor);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    background 0.15s ease;
+}
+
+#gms button:hover {
+  border-color: var(--efu-theme);
+  color: var(--efu-theme);
+  transform: translateY(-1px);
+}
+
+#gms button:active {
+  transform: translateY(0);
+}
+
+#gms button.primary,
+#gms button.is-on {
+  background: var(--efu-theme);
+  border-color: transparent;
+  color: #fff;
+}
+
+#gms button.primary:hover,
+#gms button.is-on:hover {
+  color: #fff;
+  filter: brightness(1.06);
+}
+
+#gms button[hidden] {
+  display: none;
+}
+
+/* ---------- 难度选择 ---------- */
+#gms .gms-diff {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+#gms .gms-diff button {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+/* ---------- 棋盘 ---------- */
+#gms .gms-board-wrap {
+  position: relative;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+#gms .gms-board-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+#gms .gms-board-wrap::-webkit-scrollbar-thumb {
+  background: var(--efu-scrollbar);
+  border-radius: 3px;
+}
+
+#gms .gms-board {
+  position: relative;
+  display: grid;
+  gap: var(--gms-gap);
+  grid-auto-rows: var(--gms-cell);
+  width: max-content;
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--efu-card-bg);
+  border: 1px solid var(--efu-card-border);
+  touch-action: manipulation;
+}
+
+/* 未翻开:抬起;已翻开:沉下去 */
+#gms .gms-cell {
+  width: var(--gms-cell);
+  height: var(--gms-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  font-size: calc(var(--gms-cell) * 0.58);
+  font-weight: 800;
+  line-height: 1;
+  background: var(--efu-card-btn-bg);
+  border: 1px solid var(--efu-card-border);
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease, color 0.12s ease;
+}
+
+#gms .gms-cell:hover:not(.is-open) {
+  border-color: var(--efu-theme);
+}
+
+#gms .gms-cell:active:not(.is-open) {
+  transform: scale(0.94);
+}
+
+#gms .gms-cell.is-open {
+  background: var(--efu-card-bg);
+  border-color: transparent;
+  cursor: default;
+}
+
+#gms .gms-cell.is-flag {
+  color: var(--efu-orange);
+  background: var(--efu-card-btn-bg);
+}
+
+#gms .gms-cell.is-wrong {
+  background: var(--efu-red);
+  border-color: transparent;
+  color: #fff;
+}
+
+#gms .gms-cell.is-mine {
+  background: var(--efu-red);
+  border-color: transparent;
+  color: #fff;
+}
+
+#gms .gms-cell.is-boom {
+  background: var(--efu-red);
+  box-shadow: 0 0 0 2px var(--efu-red);
+}
+
+/* 数字配色 */
+#gms .gms-cell.n1 { color: var(--efu-blue); }
+#gms .gms-cell.n2 { color: var(--efu-green); }
+#gms .gms-cell.n3 { color: var(--efu-red); }
+#gms .gms-cell.n4 { color: var(--efu-purple); }
+#gms .gms-cell.n5 { color: var(--efu-orange); }
+#gms .gms-cell.n6 { color: var(--efu-cyan); }
+#gms .gms-cell.n7 { color: var(--efu-fontcolor); }
+#gms .gms-cell.n8 { color: var(--efu-gray); }
+
+@keyframes gms-open {
+  from { transform: scale(0.86); }
+  to { transform: scale(1); }
+}
+
+#gms .gms-cell.is-open {
+  animation: gms-open 0.12s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gms .gms-cell.is-open { animation: none; }
+}
+
+/* ---------- 结束覆盖层 ---------- */
+#gms .gms-overlay {
+  position: absolute;
+  inset: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 10px;
+  background: var(--efu-maskbg);
+  -webkit-backdrop-filter: blur(5px) saturate(140%);
+  backdrop-filter: blur(5px) saturate(140%);
+  z-index: 5;
+  text-align: center;
+  padding: 16px;
+}
+
+#gms .gms-overlay[hidden] {
+  display: none;
+}
+
+#gms .gms-overlay p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--efu-fontcolor);
+}
+
+/* ---------- 提示 ---------- */
+#gms .gms-tip {
+  margin: 12px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--efu-secondtext);
+}
+
+@media (max-width: 480px) {
+  #gms {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  #gms .gms-stat {
+    min-width: 62px;
+    padding: 5px 10px;
+  }
+
+  #gms .gms-stat strong {
+    font-size: 16px;
+  }
+
+  #gms button {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}
