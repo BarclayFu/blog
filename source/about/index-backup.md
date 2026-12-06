@@ -2,6 +2,7 @@
 title: 关于
 date: 2024-01-01 20:33:34
 top_img: https://s2.loli.net/2024/01/04/C8dE5qKUIympvTx.jpg
+sitemap: false
 ---
 ![5000choyen.png](https://s2.loli.net/2024/01/02/dFG6CLNUbloejqm.png)
 <pre>

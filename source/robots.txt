@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /about/index-backup.html
+
+Sitemap: https://www.sizhefu.com/sitemap.xml

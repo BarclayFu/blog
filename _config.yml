@@ -1,11 +1,11 @@
 title: Sizhe Blog
 subtitle: ''
-description: ''
+description: 'just a dude with a domain.'
 keywords: null
 author: Sizhe Fu
 language: zh-CN
 timezone: Asia/Shanghai
-url: https://barclayfu.github.io
+url: https://www.sizhefu.com
 permalink: ':year/:month/:day/:title/'
 permalink_defaults: null
 pretty_urls:
