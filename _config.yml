@@ -59,6 +59,32 @@ include: null
 exclude: null
 ignore: null
 theme: solitude
+
+# Markdown 渲染器 (hexo-renderer-markdown-it)
+# 用 @neilsustc/markdown-it-katex 在构建时把 $...$ / $$...$$ 渲染成 HTML，
+# 配合主题的 KaTeX CSS（_config.solitude.yml -> katex.enable）才能显示公式。
+markdown:
+  preset: 'default'
+  render:
+    html: true
+    xhtmlOut: false
+    breaks: true
+    linkify: true
+    typographer: true
+    quotes: '“”‘’'
+  enable_rules:
+  disable_rules:
+  plugins:
+    - '@neilsustc/markdown-it-katex'
+  anchors:
+    level: 2
+    collisionSuffix: ''
+    permalink: true
+    permalinkClass: 'headerlink'
+    permalinkSymbol: ''
+    case: 0
+    separator: ''
+
 deploy:
   type: git
   repo: https://github.com/BarclayFu/BarclayFu.github.io
